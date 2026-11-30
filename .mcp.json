@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "shipline": {
+      "type": "http",
+      "url": "${SHIPLINE_URL:-https://ship.entro314.com}/mcp",
+      "headersHelper": "shipline mcp-headers"
+    }
+  }
+}

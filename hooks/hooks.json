@@ -1,0 +1,17 @@
+{
+  "description": "Tell each new session where the folder stands in Shipline: the working state for a project in a slot, one short note for any other project folder.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "shipline hook session-start 2>/dev/null || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

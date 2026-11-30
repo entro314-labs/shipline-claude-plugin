@@ -1,0 +1,17 @@
+{
+  "name": "shipline",
+  "owner": {
+    "name": "entro314 labs",
+    "url": "https://ship.entro314.com"
+  },
+  "metadata": {
+    "description": "The Shipline plugin for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "shipline",
+      "source": "./",
+      "description": "The session note, the daily check-in, the handoff and the skills that keep a session pointed at the project you are finishing, through the Shipline CLI and its MCP server."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "shipline",
+  "displayName": "Shipline",
+  "version": "0.3.4",
+  "description": "Shipline in Claude Code: the session note for the project you are in, the daily check-in, the end-of-session handoff, the pulse, interview, backlog order and slot moves, the search for open work, launch posts drafted in your own voice, and the MCP server. Needs the Shipline CLI (`shipline`) on the PATH.",
+  "author": {
+    "name": "entro314 labs",
+    "url": "https://ship.entro314.com"
+  },
+  "homepage": "https://ship.entro314.com/agents",
+  "repository": "https://github.com/entro314-labs/shipline-claude-plugin",
+  "license": "LGPL-3.0-only",
+  "privacyPolicyUrl": "https://ship.entro314.com/privacy",
+  "termsOfServiceUrl": "https://ship.entro314.com/terms",
+  "icon": "./icon.png",
+  "network": {
+    "hosts": ["ship.entro314.com"]
+  },
+  "keywords": [
+    "shipping",
+    "focus",
+    "projects",
+    "adhd"
+  ]
+}
