@@ -11,7 +11,7 @@ Every change goes through `shipline op NAME 'JSON'`; `shipline ops` lists the op
 
 1. Run `shipline op board.get`. If the slot (product, client or sandbox) is held, say by which project and ask whether to release that one first. A slot holds one project.
 2. Run `shipline op project.get '{"slug":"<slug>"}'` and take the ship line from its card. If the card has none, run `/ship-interview` first. The sandbox slot is the exception: it has no ship line and no pressure attached.
-3. Confirm the ship line with the owner in their words, then: `shipline op project.promote '{"slug":"…","slot":"product","shipLine":"…","afterLine":"Show it to one to three real people."}'`. The first next step, "build and run the core flow", is added for you.
+3. Confirm the ship line with the owner in their words, then: `shipline op project.promote '{"slug":"…","slot":"product","day":"<YYYY-MM-DD>","shipLine":"…","afterLine":"Show it to one to three real people."}'`. The first next step, "build and run the core flow", is added for you.
 4. Move the card's blockers into the lane: `item.add` with `"lane":"blocker"`, three at most. What the owner agreed to cut goes into `ship.update` as `outOfScope`, one per line.
 
 ## Releasing a slot

@@ -10,6 +10,7 @@ and synced. The CLI is what the session hook and the skills talk to.
 | Part | What it does |
 |---|---|
 | Session hook | A session started in a folder of a project that holds a slot is given its working state (ship line, blockers, next steps, last handoff) and asks once before work outside the ship line: parking lot, or change the ship line? Any other project folder gets one line naming the slot |
+| `/shipline add <text>` | Quick capture: puts the text, word for word, on the backlog of the project the folder you are in belongs to, and goes on with the session |
 | `/ship-today` | The daily check-in: energy, the next step, where yesterday's commits went, and you pick today's step |
 | `/handoff` | End of a session: updates the lanes, writes the handoff, and says whether the session moved toward the line |
 | `/ship-pulse` | Turns folders into projects and records your reaction to each |
@@ -60,7 +61,7 @@ when the plugin is installed for Claude Code on the same computer. Three things 
   entry. Until then no session note appears.
 - Codex's commands cannot reach the network unless you allow it, so there the skills use the MCP
   tools (`board_get` for `board.get`) in place of `shipline op`. Each skill says so.
-- Codex has no slash commands for skills: type `$ship-today`, or just say "ship today".
+- Codex has no slash commands for skills: type `$ship-today` or `$shipline add <text>`, or just say "ship today".
 
 `shipline extract --with codex` reads with Codex; see the CLI's README for what that sends where.
 Checked with Codex 0.171 on 2026-11-23: the MCP sign-in, extraction on a test project, and the
@@ -69,7 +70,7 @@ setup files. The session note needs your trust step and was not seen in a live s
 ## Other agents
 
 The skills are plain `SKILL.md` files, so any agent that reads skills can follow them: link the
-folders under `skills/` where it looks for skills, connect it to the MCP server
+folders under `skills/` where it looks for skills (Antigravity: `~/.gemini/config/skills`), connect it to the MCP server
 below, and add one line to its standing instructions, since it has no session hook of its own:
 
 ```

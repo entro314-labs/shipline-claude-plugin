@@ -10,7 +10,7 @@ Every change goes through `shipline op NAME 'JSON'`; `shipline ops` lists the op
 
 ## Steps
 
-1. Run `shipline op state.get`. It has each project in a slot with its ship line, items by lane and last handoff, and `lastCheckIn`.
+1. Run `shipline op state.get`. It has each project in a slot with its ship line, items by lane and last handoff, and `lastCheckIn`. Leave out steps whose `snoozedUntil` is later than today when showing or offering next steps.
 2. If `lastCheckIn.day` is today, show that check-in and stop.
 3. Ask the day check: energy today, low, medium or high. Record it with `shipline op day.setEnergy '{"day":"<today>","energy":"<answer>"}'`.
 4. Run `shipline drift`.
