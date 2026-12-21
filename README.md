@@ -10,16 +10,17 @@ and synced. The CLI is what the session hook and the skills talk to.
 | Part | What it does |
 |---|---|
 | Session hook | A session started in a folder of a project that holds a slot is given its working state (ship line, blockers, next steps, last handoff) and asks once before work outside the ship line: parking lot, or change the ship line? Any other project folder gets one line naming the slot |
-| `/shipline add <text>` | Quick capture: puts the text, word for word, on the backlog of the project the folder you are in belongs to, and goes on with the session |
-| `/ship-today` | The daily check-in: energy, the next step, where yesterday's commits went, and you pick today's step |
-| `/handoff` | End of a session: updates the lanes, writes the handoff, and says whether the session moved toward the line |
-| `/ship-pulse` | Turns folders into projects and records your reaction to each |
-| `/ship-interview <project>` | The full interview, run where the code can be read |
-| `/ship-promote <project> <slot>` | Gives a project a slot, or releases one |
-| `/ship-order` | Proposes an order for the backlog from your own answers, in the session, so it needs no API key. Nothing is set until you say so, and what you did with it is remembered |
-| `/ship-extract <project>` | Finds what was deferred, half-built, mocked or left open in the project's docs, memory files and transcripts, checks it against the code, and proposes what is still pending to the project's inbox. The CLI runs the same skill twice a week when `shipline config extract on` is set |
-| `/ship-draft <project>` | Drafts a launch post for a project the way you write, from a voice file on your computer (`~/.config/shipline/voice.md`, or a path you give) and the project's ship line and launch kit. The file is read in the session and stored nowhere; nothing is posted and nothing is written to Shipline |
-| `/ship-fix [project]` | Reads items explicitly marked **Agent ready** (`items.agentQueue`), fixes one on a dedicated git branch, runs tests, and moves it to Done with its commit SHA |
+| `/shipline-add <text>` | Puts the text, word for word, on the backlog of the project the folder you are in belongs to, and goes on with the session |
+| `/shipline-project [title]` | Adds the folder you are in as a project: in the queue, not yet pulsed. Without a title it is named after the folder |
+| `/shipline-today` | The daily check-in: energy, the next step, where yesterday's commits went, and you pick today's step |
+| `/shipline-handoff` | End of a session: updates the lanes, writes the handoff, and says whether the session moved toward the line |
+| `/shipline-pulse` | Turns folders into projects and records your reaction to each |
+| `/shipline-interview <project>` | The full interview, run where the code can be read |
+| `/shipline-promote <project> <slot>` | Gives a project a slot, or releases one |
+| `/shipline-order` | Proposes an order for the backlog from your own answers, in the session, so it needs no API key. Nothing is set until you say so, and what you did with it is remembered |
+| `/shipline-extract <project>` | Finds what was deferred, half-built, mocked or left open in the project's docs, memory files and transcripts, checks it against the code, and proposes what is still pending to the project's inbox. The CLI runs the same skill twice a week when `shipline config extract on` is set |
+| `/shipline-draft <project>` | Drafts a launch post for a project the way you write, from a voice file on your computer and the project's ship line and launch kit (`~/.config/shipline/voice.md`, or a path you give). The file is read in the session and stored nowhere; nothing is posted and nothing is written to Shipline |
+| `/shipline-fix [project]` | Fixes one item marked Agent ready on a dedicated git branch, runs the tests, and moves it to Done with its commit (it reads `items.agentQueue`) |
 
 ## Install
 
@@ -61,7 +62,7 @@ when the plugin is installed for Claude Code on the same computer. Three things 
   entry. Until then no session note appears.
 - Codex's commands cannot reach the network unless you allow it, so there the skills use the MCP
   tools (`board_get` for `board.get`) in place of `shipline op`. Each skill says so.
-- Codex has no slash commands for skills: type `$ship-today` or `$shipline add <text>`, or just say "ship today".
+- Codex has no slash commands for skills: type `$shipline-today` or `$shipline-add <text>`, or just say "shipline today".
 
 `shipline extract --with codex` reads with Codex; see the CLI's README for what that sends where.
 Checked with Codex 0.171 on 2026-11-23: the MCP sign-in, extraction on a test project, and the

@@ -1,10 +1,10 @@
 ---
-name: ship-today
+name: shipline-today
 description: >-
-  The daily Shipline check-in: energy today, the next step and last handoff of the project in a slot, one line on where yesterday's commits went, and the owner picks today's one step. Use when the user types /ship-today, acts on the daily Shipline reminder, or asks what to work on today.
+  The daily Shipline check-in: energy today, the next step and last handoff of the project in a slot, one line on where yesterday's commits went, and the owner picks today's one step. Use when the user types /shipline-today, acts on the daily Shipline reminder, or asks what to work on today.
 ---
 
-# Ship today
+# Shipline today
 
 Every change goes through `shipline op NAME 'JSON'`; `shipline ops` lists the operations with their rules. Where your commands cannot reach the network (a sandboxed agent) and the Shipline MCP tools are connected, use the tool of the same name instead, with `_` for the dot: `board_get` for `board.get`. A broken rule is printed in words and exits 1: tell the owner what it said and do not work around it. Ask every question with the question tool; without one, ask in plain text and wait for the answer. Use the owner's local day for dates: `date +%F`.
 

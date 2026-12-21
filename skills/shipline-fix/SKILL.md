@@ -1,9 +1,9 @@
 ---
-name: ship-fix
-description: Picks up open items marked "Agent ready" for the current project (bugs or self-contained tasks), solves one on a dedicated git branch, verifies tests, commits the fix, and moves the item to Done with its commit SHA. Use when the user types /ship-fix or asks an agent to work through delegated bugs or agent-ready items.
+name: shipline-fix
+description: Picks up open items marked "Agent ready" for the current project (bugs or self-contained tasks), solves one on a dedicated git branch, verifies tests, commits the fix, and moves the item to Done with its commit SHA. Use when the user types /shipline-fix or asks an agent to work through delegated bugs or agent-ready items.
 ---
 
-# Ship fix
+# Shipline fix
 
 The owner marks self-contained bugs and tasks as **Agent ready** in Shipline so a coding agent can pick them up and solve them cleanly without touching unrelated work or the ship line.
 

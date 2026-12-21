@@ -1,9 +1,9 @@
 ---
-name: handoff
-description: End-of-session handoff for the project that holds a Shipline slot. Updates its lanes and writes the handoff from what the session changed, and says plainly whether the session moved toward the ship line or drifted. Use when the user types /handoff, says they are done for the day, or asks to wrap up a session in a project that holds a slot.
+name: shipline-handoff
+description: End-of-session handoff for the project that holds a Shipline slot. Updates its lanes and writes the handoff from what the session changed, and says plainly whether the session moved toward the ship line or drifted. Use when the user types /shipline-handoff, says they are done for the day, or asks to wrap up a session in a project that holds a slot.
 ---
 
-# Handoff
+# Shipline handoff
 
 Every change goes through `shipline op NAME 'JSON'`; `shipline ops` lists the operations with their rules. Where your commands cannot reach the network (a sandboxed agent) and the Shipline MCP tools are connected, use the tool of the same name instead, with `_` for the dot: `board_get` for `board.get`. A broken rule is printed in words and exits 1: tell the owner what it said and do not work around it. Ask every question with the question tool; without one, ask in plain text and wait for the answer. Use the owner's local day for dates: `date +%F`.
 

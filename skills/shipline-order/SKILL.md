@@ -1,10 +1,10 @@
 ---
-name: ship-order
+name: shipline-order
 description: >-
-  Suggests an order for the Shipline backlog from the owner's own answers, with no API key: reads the queue, proposes which project to finish next with one reason each, and sets it only if the owner says so. Use when the user types /ship-order, asks which project to finish next, or asks to order or rank their backlog.
+  Suggests an order for the Shipline backlog from the owner's own answers, with no API key: reads the queue, proposes which project to finish next with one reason each, and sets it only if the owner says so. Use when the user types /shipline-order, asks which project to finish next, or asks to order or rank their backlog.
 ---
 
-# Ship order
+# Shipline order
 
 Every change goes through `shipline op NAME 'JSON'`; `shipline ops` lists the operations with their rules. Where your commands cannot reach the network (a sandboxed agent) and the Shipline MCP tools are connected, use the tool of the same name instead, with `_` for the dot: `board_get` for `board.get`. A broken rule is printed in words and exits 1: tell the owner what it said and do not work around it. Ask every question with the question tool; without one, ask in plain text and wait for the answer. Use the owner's local day for dates: `date +%F`.
 

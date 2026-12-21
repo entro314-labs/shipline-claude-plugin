@@ -1,10 +1,10 @@
 ---
-name: ship-interview
+name: shipline-interview
 description: >-
-  The full Shipline interview for one project, run from the terminal where the code can be read: a read-only reality check, then seven questions one at a time, ending in an updated card. Use when the user types /ship-interview <project>, asks to interview or re-interview a project, or to evaluate whether a project is ready to ship.
+  The full Shipline interview for one project, run from the terminal where the code can be read: a read-only reality check, then seven questions one at a time, ending in an updated card. Use when the user types /shipline-interview <project>, asks to interview or re-interview a project, or to evaluate whether a project is ready to ship.
 ---
 
-# Ship interview
+# Shipline interview
 
 Every change goes through `shipline op NAME 'JSON'`; `shipline ops` lists the operations with their rules. Where your commands cannot reach the network (a sandboxed agent) and the Shipline MCP tools are connected, use the tool of the same name instead, with `_` for the dot: `board_get` for `board.get`. A broken rule is printed in words and exits 1: tell the owner what it said and do not work around it. Ask every question with the question tool; without one, ask in plain text and wait for the answer. Use the owner's local day for dates: `date +%F`.
 
@@ -12,7 +12,7 @@ The evaluation is an interview, not a score. You read the code and say what exis
 
 ## Quick check
 
-When the owner asks for a quick check (`/ship-interview <project> quick`), and the project is not on the shortlist, holds no slot and has no interview summary yet (`shipline op project.get` shows that), ask three questions in place of the seven below, after the same read of the facts: what the project is to them now (offer the kinds of "shipped" that fit, several may apply), who the first real person other than them is, and what happens if they leave it for 30 days. Record the answers with `answers.add`, then write the summary with `card.set`: the kinds, the first person, the cost of waiting, and a line `Depth` saying "Quick check: three questions, no ship line yet." Propose no ship line and no blockers. For any other project, say that it gets the full interview and run that.
+When the owner asks for a quick check (`/shipline-interview <project> quick`), and the project is not on the shortlist, holds no slot and has no interview summary yet (`shipline op project.get` shows that), ask three questions in place of the seven below, after the same read of the facts: what the project is to them now (offer the kinds of "shipped" that fit, several may apply), who the first real person other than them is, and what happens if they leave it for 30 days. Record the answers with `answers.add`, then write the summary with `card.set`: the kinds, the first person, the cost of waiting, and a line `Depth` saying "Quick check: three questions, no ship line yet." Propose no ship line and no blockers. For any other project, say that it gets the full interview and run that.
 
 ## Steps
 
@@ -35,4 +35,4 @@ When the owner asks for a quick check (`/ship-interview <project> quick`), and t
 ## Rules
 
 - A correction to something already told to the owner is said to the owner and added to the evidence.
-- The interview changes nothing inside project folders. Giving the project a slot is a separate move: `/ship-promote`.
+- The interview changes nothing inside project folders. Giving the project a slot is a separate move: `/shipline-promote`.

@@ -1,9 +1,9 @@
 ---
-name: ship-extract
-description: Finds everything in a project that was deferred, half-built, mocked or left unresolved, by reading its docs, memory files and the transcripts of Claude Code and Codex sessions, checks each one against the current code, and proposes what is still pending to the project's inbox in Shipline. Use when the user types /ship-extract, asks what is still open, deferred or unfinished in a project, or when the Shipline CLI's scheduled extraction asks for it.
+name: shipline-extract
+description: Finds everything in a project that was deferred, half-built, mocked or left unresolved, by reading its docs, memory files and the transcripts of Claude Code and Codex sessions, checks each one against the current code, and proposes what is still pending to the project's inbox in Shipline. Use when the user types /shipline-extract, asks what is still open, deferred or unfinished in a project, or when the Shipline CLI's scheduled extraction asks for it.
 ---
 
-# Ship extract
+# Shipline extract
 
 The owner starts many projects and loses track of what each one still needs. Things get noted in a doc or said in a session and are never acted on. This pass collects them, throws out what the code shows is already done, and puts the rest where the owner will see it: the project's inbox in Shipline. The owner then accepts, parks or deletes each item.
 

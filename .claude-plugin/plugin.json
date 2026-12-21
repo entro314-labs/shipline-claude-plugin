@@ -1,8 +1,8 @@
 {
   "name": "shipline",
   "displayName": "Shipline",
-  "version": "0.3.5",
-  "description": "Shipline in Claude Code: the session note for the project you are in, quick capture to its backlog, the daily check-in, the end-of-session handoff, the pulse, interview, backlog order and slot moves, the search for open work, launch posts drafted in your own voice, and the MCP server. Needs the Shipline CLI (`shipline`) on the PATH.",
+  "version": "0.4.0",
+  "description": "Shipline in Claude Code: the session note for the project you are in, adding a folder as a project, quick capture to its backlog, the daily check-in, the end-of-session handoff, the pulse, interview, backlog order and slot moves, the search for open work, launch posts drafted in your own voice, and the MCP server. Needs the Shipline CLI (`shipline`) on the PATH.",
   "author": {
     "name": "entro314 labs",
     "url": "https://ship.entro314.com"

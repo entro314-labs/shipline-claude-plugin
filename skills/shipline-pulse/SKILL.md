@@ -1,10 +1,10 @@
 ---
-name: ship-pulse
+name: shipline-pulse
 description: >-
-  The cheap first pass over folders that are not Shipline projects yet, or projects never pulsed: a light read and one gut-reaction question each, four at a time. Use when the user types /ship-pulse, or asks to triage or pulse more projects from the terminal. The same round exists as a page at /pulse in the app.
+  The cheap first pass over folders that are not Shipline projects yet, or projects never pulsed: a light read and one gut-reaction question each, four at a time. Use when the user types /shipline-pulse, or asks to triage or pulse more projects from the terminal. The same round exists as a page at /pulse in the app.
 ---
 
-# Ship pulse
+# Shipline pulse
 
 Every change goes through `shipline op NAME 'JSON'`; `shipline ops` lists the operations with their rules. Where your commands cannot reach the network (a sandboxed agent) and the Shipline MCP tools are connected, use the tool of the same name instead, with `_` for the dot: `board_get` for `board.get`. A broken rule is printed in words and exits 1: tell the owner what it said and do not work around it. Ask every question with the question tool; without one, ask in plain text and wait for the answer. Use the owner's local day for dates: `date +%F`.
 

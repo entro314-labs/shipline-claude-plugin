@@ -1,9 +1,9 @@
 ---
-name: ship-draft
-description: Drafts a launch post for a Shipline project in the owner's own voice, from a voice file kept on this computer and the project's ship line and launch kit. Use when the user types /ship-draft <project>, asks for a launch post, an announcement, a Show HN, LinkedIn or Product Hunt text for a project, or asks to write about a project the way they write.
+name: shipline-draft
+description: Drafts a launch post for a Shipline project in the owner's own voice, from a voice file kept on this computer and the project's ship line and launch kit. Use when the user types /shipline-draft <project>, asks for a launch post, an announcement, a Show HN, LinkedIn or Product Hunt text for a project, or asks to write about a project the way they write.
 ---
 
-# Ship draft
+# Shipline draft
 
 Every change goes through `shipline op NAME 'JSON'`; `shipline ops` lists the operations with their rules. Where your commands cannot reach the network (a sandboxed agent) and the Shipline MCP tools are connected, use the tool of the same name instead, with `_` for the dot: `board_get` for `board.get`. A broken rule is printed in words and exits 1: tell the owner what it said and do not work around it. Ask every question with the question tool; without one, ask in plain text and wait for the answer. Use the owner's local day for dates: `date +%F`.
 
@@ -11,7 +11,7 @@ You write a draft; the owner decides what is posted. The voice file is the owner
 
 ## Steps
 
-1. **Find the voice file.** Use the path given after the project (`/ship-draft <project> <file>`); without one, `${XDG_CONFIG_HOME:-$HOME/.config}/shipline/voice.md`. If there is no file, say what one is (a text in which they describe how they write, or three to five things they wrote, in every language they post in), ask where theirs is, and stop if they have none. When they name a file elsewhere, offer once to link it to the usual place so the next draft finds it; link it only if they say yes.
+1. **Find the voice file.** Use the path given after the project (`/shipline-draft <project> <file>`); without one, `${XDG_CONFIG_HOME:-$HOME/.config}/shipline/voice.md`. If there is no file, say what one is (a text in which they describe how they write, or three to five things they wrote, in every language they post in), ask where theirs is, and stop if they have none. When they name a file elsewhere, offer once to link it to the usual place so the next draft finds it; link it only if they say yes.
 2. **Read the project.** Run `shipline op project.get '{"slug":"<slug>"}'`. From what it returns, a post may use the title, the ship line, what shipped means, the platforms and the launch kit (one-liner, audience, links), and nothing else. The answers, the card's fields, the evidence, the items and the handoff are the owner's working notes: they never go into a post, quoted or paraphrased.
 3. **Ask once**, in one round of questions: where the post goes (LinkedIn, Show HN, Product Hunt, X, or their own words), which language (offer the ones the voice file covers), and what this post is about: the news in a sentence or two, in their words.
 4. **Write one draft** for that place, in the form that place expects: a Show HN is a plain title starting "Show HN:" and a first comment; a Product Hunt post is a tagline of at most 60 characters and a maker's comment; a LinkedIn or X post is the text alone.
