@@ -1,6 +1,6 @@
 ---
 name: shipline-extract
-description: Finds everything in a project that was deferred, half-built, mocked or left unresolved, by reading its docs, memory files and the transcripts of Claude Code and Codex sessions, checks each one against the current code, and proposes what is still pending to the project's inbox in Shipline. Use when the user types /shipline-extract, asks what is still open, deferred or unfinished in a project, or when the Shipline CLI's scheduled extraction asks for it.
+description: Finds everything in a project that was deferred, half-built, mocked or left unresolved, by reading its docs, memory files and the transcripts of coding-agent sessions (Claude Code, Codex, Antigravity, Gemini CLI), checks each one against the current code, and proposes what is still pending to the project's inbox in Shipline. Use when the user types /shipline-extract, asks what is still open, deferred or unfinished in a project, or when the Shipline CLI's scheduled extraction asks for it.
 ---
 
 # Shipline extract
@@ -38,6 +38,8 @@ Where to look:
 - **Memory files**: `CLAUDE.md` and `AGENTS.md` in the project, and the `memory/` folder inside each transcript folder you were given.
 - **Transcripts**, if folders of them were named. They are Claude Code session logs, one JSON object per line, and they are large: never read one whole. Take the files changed in the last 14 days, search them for the phrases above, and read around each match. The session's closing messages, where it says what it left undone, are the richest part.
 - **Codex sessions**, if files of them were named. Each is one session, one JSON object per line, and as large. The first line is the session's settings and Codex's own instructions: skip it. What was said is in the lines whose `type` is `response_item` and whose `payload.type` is `message` (`payload.role` says who spoke); `event_msg` lines repeat it. A user message can begin with blocks Codex put there (`<environment_context>`, `<user_instructions>`, the text of `AGENTS.md`): they are not something the owner said. Search and read around matches as for transcripts, newest files first.
+- **Antigravity conversations**, if transcripts of them were named. Each is one conversation, one JSON object per line. What the owner typed is in the lines whose `type` is `USER_INPUT`, in `content`; what the agent planned and said is in the lines whose `type` is `PLANNER_RESPONSE` (`content`, and `thinking`). The other lines are tool steps: skip them unless a match sits in one. Search and read around matches as for transcripts, newest files first.
+- **Gemini CLI sessions**, if files of them were named. Each is one session, one JSON object per line: a first line about the session, then the messages, with lines that begin `$set`, `$patch` or `$rewindTo` recording later edits, which you can skip. Search and read around matches as for transcripts, newest files first.
 - **The code**, for mocks and stubs only: search for placeholder returns, fake data, `TODO` and `FIXME` in the source, outside tests.
 
 ## 2. Check each one against the code

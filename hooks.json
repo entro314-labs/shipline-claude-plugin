@@ -1,0 +1,11 @@
+{
+  "shipline": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "command -v shipline >/dev/null 2>&1 && shipline hook session-start --format agy 2>/dev/null || printf '{}'",
+        "timeout": 5
+      }
+    ]
+  }
+}

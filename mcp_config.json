@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "shipline": {
+      "command": "shipline",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

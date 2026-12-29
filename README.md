@@ -68,17 +68,55 @@ when the plugin is installed for Claude Code on the same computer. Three things 
 Checked with Codex 0.171 on 2026-11-23: the MCP sign-in, extraction on a test project, and the
 setup files. The session note needs your trust step and was not seen in a live session.
 
+## Antigravity
+
+```
+git clone https://github.com/entro314-labs/shipline-claude-plugin
+agy plugin install ./shipline-claude-plugin
+```
+
+This folder is an Antigravity plugin as well: `.antigravity-plugin/plugin.json` is its manifest,
+`hooks.json` at the root its session hook, `mcp_config.json` its MCP server and `rules/AGENTS.md`
+a rules file. Three things differ from Claude Code:
+
+- The session hook prints JSON (`shipline hook session-start --format agy`), which is what
+  Antigravity adds to a conversation; plain text it drops.
+- The MCP server is started as `shipline mcp`: Antigravity cannot ask a program for a sign-in
+  header, so the CLI passes the requests on with this computer's sign-in.
+- Antigravity lists only as many skills as fit its budget, so `rules/AGENTS.md`, which it always
+  reads, names the eleven and says that their questions go through `ask_question`.
+
+`agy plugin validate` reports two warnings for `.mcp.json` and `hooks/hooks.json`: they are
+Claude Code's files, which Antigravity ignores. Checked with agy 1.6.3 on 2026-12-23 by its
+validator (1 hook, 1 MCP server, 1 rule, 11 skills); not yet seen in a live session.
+
+## Gemini CLI
+
+```
+git clone https://github.com/entro314-labs/shipline-claude-plugin
+shipline setup gemini --skills shipline-claude-plugin/skills
+```
+
+It merges the session hook (`shipline hook session-start --format gemini`) and the MCP server
+(`shipline mcp`) into `~/.gemini/settings.json` and links the skills into `~/.agents/skills`,
+which Gemini CLI reads. `--remove` takes out what it added. Written from Gemini CLI's
+documentation on 2026-12-23 and not run in Gemini CLI.
+
 ## Other agents
 
 The skills are plain `SKILL.md` files, so any agent that reads skills can follow them: link the
-folders under `skills/` where it looks for skills (Antigravity: `~/.gemini/config/skills`), connect it to the MCP server
-below, and add one line to its standing instructions, since it has no session hook of its own:
+folders under `skills/` where it looks for skills, connect it to the MCP server below (or start
+`shipline mcp` as its MCP command), and add one line to its standing instructions when it has no
+session hook of its own:
 
 ```
 At the start of a session run `shipline hook session-start` and follow what it prints.
 ```
 
-`shipline extract` runs Claude Code or Codex and no other agent. The skills say "the question
+`shipline extract` runs Claude Code or Codex and no other agent, and reads the sessions of all
+four. Antigravity and Gemini CLI are not offered as readers: in a test on 2026-12-23 an
+Antigravity session run without a person could not be held to reading only, and Gemini CLI's
+plan mode leaves itself in a run nobody watches. The skills say "the question
 tool"; an agent without one asks in plain text.
 
 ## MCP server

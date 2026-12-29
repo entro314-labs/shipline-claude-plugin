@@ -1,0 +1,20 @@
+{
+  "name": "shipline",
+  "displayName": "Shipline",
+  "version": "0.5.0",
+  "description": "Shipline in Antigravity: the session note for the project you are in, the skills that keep a session pointed at the project you are finishing, and the MCP server. Needs the Shipline CLI (`shipline`) on the PATH, signed in with `shipline login`.",
+  "logo": "icon.png",
+  "author": {
+    "name": "entro314 labs",
+    "url": "https://ship.entro314.com"
+  },
+  "homepage": "https://ship.entro314.com/agents",
+  "repository": "https://github.com/entro314-labs/shipline-claude-plugin",
+  "license": "LGPL-3.0-only",
+  "keywords": [
+    "shipping",
+    "focus",
+    "projects",
+    "adhd"
+  ]
+}

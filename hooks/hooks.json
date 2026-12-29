@@ -1,5 +1,5 @@
 {
-  "description": "Tell each new session where the folder stands in Shipline: the working state for a project in a slot, one short note for any other project folder.",
+  "description": "Tell each new session where the folder stands in Shipline: the working state for a project in a slot, one short note for any other project folder. And, only when switched on with `shipline config handoff-reminder on`, say once per session that work landed without a handoff.",
   "hooks": {
     "SessionStart": [
       {
@@ -8,6 +8,17 @@
           {
             "type": "command",
             "command": "shipline hook session-start 2>/dev/null || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "shipline hook stop 2>/dev/null || true",
             "timeout": 5
           }
         ]
