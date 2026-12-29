@@ -75,6 +75,8 @@ git clone https://github.com/entro314-labs/shipline-claude-plugin
 agy plugin install ./shipline-claude-plugin
 ```
 
+It needs Shipline CLI 0.7.0 or newer: `shipline mcp` and `--format agy` are not in earlier ones.
+
 This folder is an Antigravity plugin as well: `.antigravity-plugin/plugin.json` is its manifest,
 `hooks.json` at the root its session hook, `mcp_config.json` its MCP server and `rules/AGENTS.md`
 a rules file. Three things differ from Claude Code:
@@ -88,7 +90,8 @@ a rules file. Three things differ from Claude Code:
 
 `agy plugin validate` reports two warnings for `.mcp.json` and `hooks/hooks.json`: they are
 Claude Code's files, which Antigravity ignores. Checked with agy 1.6.3 on 2026-12-23 by its
-validator (1 hook, 1 MCP server, 1 rule, 11 skills); not yet seen in a live session.
+validator (1 hook, 1 MCP server, 1 rule, 11 skills), and installed on 2026-12-29, where its hook
+command and `shipline mcp` were run by hand; not yet seen in a live session.
 
 ## Gemini CLI
 
@@ -97,7 +100,8 @@ git clone https://github.com/entro314-labs/shipline-claude-plugin
 shipline setup gemini --skills shipline-claude-plugin/skills
 ```
 
-It merges the session hook (`shipline hook session-start --format gemini`) and the MCP server
+It needs Shipline CLI 0.7.0 or newer, which is where `setup gemini` and `shipline mcp` are. It
+merges the session hook (`shipline hook session-start --format gemini`) and the MCP server
 (`shipline mcp`) into `~/.gemini/settings.json` and links the skills into `~/.agents/skills`,
 which Gemini CLI reads. `--remove` takes out what it added. Written from Gemini CLI's
 documentation on 2026-12-23 and not run in Gemini CLI.
